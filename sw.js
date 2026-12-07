@@ -1,6 +1,6 @@
 // Service worker: guarda la app en el móvil para que funcione sin conexión.
 // IMPORTANTE: cada vez que cambies algún archivo de la app, sube este número de versión.
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const CACHE = `autonomo-${VERSION}`;
 const ASSETS = [
   './',
@@ -42,8 +42,15 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
+    // Si la copia guardada desapareció, se vuelve a guardar en cuanto haya conexión
     event.respondWith(
-      caches.match('./index.html').then((cached) => cached || fetch(req)),
+      caches.match('./index.html').then((cached) => cached || fetch(req).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+        }
+        return res;
+      })),
     );
     return;
   }

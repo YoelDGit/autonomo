@@ -87,7 +87,7 @@ Los datos solo están en tu iPhone. Si borras la app o cambias de móvil, se pie
 ## Si algún día cambias algo de la app
 
 1. Sube el archivo modificado al repositorio (*Add file → Upload files*).
-2. Abre `sw.js` en GitHub (icono del lápiz), cambia `const VERSION = 'v1.0.0';` por `'v1.0.1'` (u otro número) y guarda con **Commit changes**.
+2. Abre `sw.js` en GitHub (icono del lápiz), sube el número de `const VERSION = '…';` (por ejemplo de `'v1.0.1'` a `'v1.0.2'`) y guarda con **Commit changes**.
 3. En el iPhone, abre la app: verás «Hay una versión nueva de la app → Actualizar». Tus datos no se borran.
 
 ---
